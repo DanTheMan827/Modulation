@@ -17,7 +17,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         submodules: recursive
 
@@ -30,9 +30,9 @@ jobs:
 
     # Install the .NET Core workload
     - name: Install .NET
-      uses: actions/setup-dotnet@v2
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 6.0.x
+        dotnet-version: 8.0.x
 
     # Create the app package by building and packaging the Windows Application Packaging project
     - name: Build the app
@@ -41,7 +41,7 @@ jobs:
         dotnet publish -c Release -o ../publish/Modulation -r win-x64 -p:PublishSingleFile=true --self-contained=false
 
     - name: Upload a Build Artifact
-      uses: actions/upload-artifact@v3.1.0
+      uses: actions/upload-artifact@v7
       with:
         name: "Modulation"
         path: publish/Modulation/Modulation.exe
@@ -50,7 +50,7 @@ jobs:
     - name: Upload release artifacts
       if: startsWith(github.ref, 'refs/tags/')
       id: upload_file_release
-      uses: softprops/action-gh-release@v0.1.15
+      uses: softprops/action-gh-release@v3
       with:
         tag_name: ${{ github.event.inputs.tag }}
         draft: true
@@ -59,3 +59,4 @@ jobs:
           ./publish/Modulation/Modulation.exe
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        
